@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="Real-time kettlebell velocity tracking to detect anaerobic threshold via velocity drop-off">
+    <meta name="theme-color" content="#1a1a2e">
+    <title>KB Velocity Tracker - Anaerobic Threshold Detection</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏋️ KB Velocity Tracker</h1>
+            <p class="subtitle">Detect Anaerobic Threshold via Velocity Drop-Off</p>
+        </header>
+
+        <main>
+            <!-- Video and Canvas Container -->
+            <div class="video-container">
+                <video id="webcam" autoplay playsinline></video>
+                <canvas id="canvas"></canvas>
+                <div id="status-overlay" class="status-overlay">
+                    <span id="status-text">Camera not started</span>
+                </div>
+            </div>
+
+            <!-- Control Buttons -->
+            <div class="controls">
+                <button id="startBtn" class="btn btn-primary">Start Test</button>
+                <button id="stopBtn" class="btn btn-secondary" disabled>Stop Test</button>
+                <button id="resetBtn" class="btn btn-reset">Reset</button>
+            </div>
+
+            <!-- Live Metrics Display -->
+            <div class="metrics-container">
+                <div class="metric-card">
+                    <div class="metric-label">Current Velocity</div>
+                    <div class="metric-value" id="currentVelocity">0.00</div>
+                    <div class="metric-unit">m/s</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">Peak Velocity</div>
+                    <div class="metric-value" id="peakVelocity">0.00</div>
+                    <div class="metric-unit">m/s</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">Baseline</div>
+                    <div class="metric-value" id="baselineVelocity">--</div>
+                    <div class="metric-unit">m/s</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">Velocity Drop</div>
+                    <div class="metric-value" id="velocityDrop">0</div>
+                    <div class="metric-unit">%</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">Rep Count</div>
+                    <div class="metric-value large" id="repCount">0</div>
+                    <div class="metric-unit">reps</div>
+                </div>
+                <div class="metric-card status-card" id="statusCard">
+                    <div class="metric-label">Status</div>
+                    <div class="metric-value status-indicator" id="statusIndicator">Ready</div>
+                    <div class="status-bar">
+                        <div class="status-bar-fill" id="statusBarFill"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Threshold Alert -->
+            <div id="alertBox" class="alert-box hidden">
+                <span id="alertText"></span>
+            </div>
+
+            <!-- Results Section -->
+            <div class="results-section">
+                <h2>Test Results</h2>
+                <div id="currentTestResult" class="result-card hidden">
+                    <h3>Latest Test</h3>
+                    <div class="result-details" id="currentTestDetails"></div>
+                </div>
+                <div id="savedResults" class="saved-results">
+                    <!-- Previous test results will be loaded here -->
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>💡 <strong>Tip:</strong> Position camera to see full upper body. Perform kettlebell swings with consistent form.</p>
+            <p class="small">Baseline calculated from first 2-3 reps. Alert at 20% drop, stop at 25% drop.</p>
+        </footer>
+    </div>
+
+    <!-- MediaPipe Vision Tasks Library -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@latest/vision_bundle.js" crossorigin="anonymous"></script>
+
+    <!-- Application Script -->
+    <script src="app.js"></script>
+</body>
+</html>
